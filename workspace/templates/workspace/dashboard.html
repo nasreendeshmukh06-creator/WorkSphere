@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+&#x20;   <meta charset="UTF-8">
+&#x20;   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20;   <title>WorkSphere | Dashboard</title>
+&#x20;   <link rel="stylesheet" href="{% static 'workspace/css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+
+<aside class="sidebar">
+    <div class="logo">Work<span>Sphere</span></div>
+
+    <p class="sidebar-label">Workspace</p>
+
+    <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+    <a href="{% url 'task_list' %}">My Tasks</a>
+    <a href="{% url 'create_task' %}">Create Task</a>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Your workspace at a glance.</p>
+        </div>
+
+        <div class="user-info">
+            Welcome, {{ request.user.username }}
+            <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+        </div>
+    </header>
+
+    <section class="section-card">
+        <h2>Welcome to WorkSphere!</h2>
+        <p>Manage your tasks, track your progress and keep your work organized.</p>
+
+        <a href="{% url 'task_list' %}" class="btn">View My Tasks</a>
+        <a href="{% url 'create_task' %}" class="btn btn-secondary">Create New Task</a>
+    </section>
+
+</main>
+
+
+</div>
+
+</body> </html>

@@ -1,0 +1,149 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkSphere | My Tasks</title>
+    <link rel="stylesheet" href="{% static 'workspace/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Work<span>Sphere</span></div>
+
+        <p class="sidebar-label">Workspace</p>
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'task_list' %}" class="active">My Tasks</a>
+        <a href="{% url 'create_task' %}">Create Task</a>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 class="page-title">My Tasks</h1>
+                <p class="page-subtitle">
+                    Manage your work and stay productive.
+                </p>
+            </div>
+
+            <div class="user-info">
+                Welcome to WorkSphere
+            </div>
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p class="stat-label">Total Tasks</p>
+                <h2 class="stat-value">{{ tasks|length }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Workspace</p>
+                <h2 class="stat-value">Active</h2>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Productivity</p>
+                <h2 class="stat-value">Organized</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Task Overview -->
+        <section class="section-card">
+
+            <div class="section-header">
+                <h2>Task Overview</h2>
+
+                <a href="{% url 'create_task' %}" class="btn">
+                    + Create Task
+                </a>
+            </div>
+
+
+            <!-- Task Search -->
+            <div style="margin-bottom: 20px;">
+                <input
+                    type="text"
+                    id="task-search"
+                    placeholder="Search tasks by title..."
+                    style="width: 100%; max-width: 350px; padding: 11px; border: 1px solid #e2e8f0; border-radius: 8px;"
+                >
+            </div>
+
+
+            <!-- Dynamic Task List -->
+            <div class="task-list">
+
+                {% for task in tasks %}
+
+                    <div class="task-item">
+
+                        <div class="task-info">
+                            <h3>{{ task.title }}</h3>
+
+                            <p>{{ task.description|truncatewords:15 }}</p>
+
+                            <p>Owner: {{ task.owner.username }}</p>
+
+                            <p>
+                                Due date:
+                                {{ task.due_date|default:"Not set" }}
+                            </p>
+                        </div>
+
+
+                        <div class="task-actions">
+
+                            <span class="badge status-{{ task.status }}">
+                                {{ task.get_status_display }}
+                            </span>
+
+                            <span class="badge priority-{{ task.priority }}">
+                                {{ task.get_priority_display }}
+                            </span>
+
+                            <a href="{% url 'task_detail' task.id %}">View</a>
+
+                            <a href="{% url 'update_task' task.id %}">Edit</a>
+
+                            <a href="{% url 'delete_task' task.id %}">Delete</a>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        <h3>No tasks yet</h3>
+                        <p>Create your first task to get started.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{% static 'workspace/js/script.js' %}"></script>
+
+</body>
+</html>

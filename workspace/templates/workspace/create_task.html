@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en"> <head>     
+<meta charset="UTF-8">     
+<meta name="viewport" content="width=device-width, initial-scale=1.0">     
+<title>WorkSphere | Create Task</title>     
+<link rel="stylesheet" href="{% static 'workspace/css/style.css' %}"> </head>
+
+<body>
+
+<div class="dashboard">
+
+
+<aside class="sidebar">
+    <div class="logo">Work<span>Sphere</span></div>
+
+    <p class="sidebar-label">Workspace</p>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'task_list' %}">My Tasks</a>
+    <a href="{% url 'create_task' %}" class="active">Create Task</a>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1 class="page-title">Create New Task</h1>
+            <p class="page-subtitle">Add a new task to your workspace.</p>
+        </div>
+
+        <div class="user-info">
+            Welcome, {{ request.user.username }}
+        </div>
+    </header>
+
+    <section class="section-card">
+
+        <div class="section-header">
+            <h2>Task Details</h2>
+        </div>
+
+        <div class="form-container">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">
+                        Create Task
+                    </button>
+
+                    <a href="{% url 'task_list' %}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en"> <head>     
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">     
+<title>WorkSphere | Login\</title>   
+<link rel="stylesheet" href="{% static 'workspace/css/style.css' %}"> 
+</head> 
+<body>
+
+<div class="form-container">     
+<h1>WorkSphere</h1>     
+<h2>Welcome back</h2>     
+<p>Login to access your workspace.</p>
+
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn">Login</button>
+</form>
+
+<p>New to WorkSphere?
+    <a href="{% url 'register' %}">Create Account</a>
+</p>
+
+
+</div>
+
+</body>
+</html>
